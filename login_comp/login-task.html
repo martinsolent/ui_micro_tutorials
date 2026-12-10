@@ -187,6 +187,8 @@
 .pl-stage [role="button"]:hover{filter:brightness(1.1);box-shadow:inset 0 0 0 40px rgba(0,100,150,.08)}
 .pl-stage [role="button"]:active{box-shadow:inset 0 0 0 40px rgba(0,100,150,.2)}
 
+.frame .t-mRemember,.frame .t-mForgot,.frame .t-mJoin,.frame .t-mSignup{outline:1px dashed #9aa0a8;outline-offset:-1px}
+
 /* Preview player */
 .pl{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#33363d;font:14px/1.3 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .pl-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1d1f24;color:#e9ebf0;flex:none}
@@ -734,24 +736,37 @@ function checks(){
   function below(a,b,g){ return !!(a && b && a.y >= b.y+b.h+(g||0)); }
   function full(e){ return !!e && e.x===16 && e.w===328; }
   return [
-    ['Status bar at the very top, full width, 24 high', !!st && st.x===0 && st.y===0 && st.w===360 && st.h===24],
-    ['Small app bar directly under it, full width, 64 high', !!bar && bar.x===0 && bar.y===24 && bar.w===360 && bar.h===64],
-    ['Join button under the app bar, ending on the right margin', below(join,bar) && join.x+join.w===344 && below(em,join)],
-    ['Logo centred, between the app bar and the email field', below(logo,bar) && logo.x*2+logo.w===360 && below(em,logo)],
-    ['Email: outlined field, margin to margin, 56 high', full(em) && em.h===56],
-    ['Password: same size, at least 8 below email', full(pw) && pw.h===56 && below(pw,em,8)],
-    ['Remember me, then Forgot password, on the left margin', below(rm,pw) && below(fg,rm) && rm.x===16 && fg.x===16],
-    ['Filled button, margin to margin, 40 or 56 high, below those', full(bt) && (bt.h===40||bt.h===56) && below(bt,fg)],
-    ['Sign-up button centred below the button', below(su,bt) && su.x*2+su.w===360],
+    ['Status bar at the very top, full width (X 0, Y 0, width 360, height 24)', !!st && st.x===0 && st.y===0 && st.w===360 && st.h===24],
+    ['Small app bar directly under it (X 0, Y 24, width 360, height 64)', !!bar && bar.x===0 && bar.y===24 && bar.w===360 && bar.h===64],
+    ['“Join now” text button: below the app bar, above the email field, right edge of its box on the right margin (X 240, width 104; Y 96 matches the target)', !!join && join.y>=88 && join.x+join.w===344 && (!em || em.y>=join.y+join.h)],
+    ['Logo: centred across the screen, below the app bar and above the email field (X 120, width 120, height 120; Y 144 matches the target)', !!logo && logo.y>=88 && logo.x*2+logo.w===360 && (!em || em.y>=logo.y+logo.h)],
+    ['Email: outlined field, margin to margin (X 16, width 328, height 56; Y 280 matches the target)', full(em) && em.h===56],
+    ['Password: same size, at least 8 below email (X 16, width 328, height 56; Y 352 matches the target)', full(pw) && pw.h===56 && below(pw,em,8)],
+    ['Remember me (X 16, Y 416) below the password field, then Forgot password (X 16, Y 464) below it. Both start on the left margin and must not overlap', !!rm && !!fg && rm.x===16 && fg.x===16 && fg.y>=rm.y+rm.h-8 && (!pw || rm.y>=pw.y+pw.h)],
+    ['Filled button below Forgot password, margin to margin (X 16, width 328, height 40 or 56; Y 520 matches the target)', full(bt) && (bt.h===40||bt.h===56) && below(bt,fg)],
+    ['Sign-up text button centred below Log in (X 80, width 200; Y 576 matches the target)', below(su,bt) && su.x*2+su.w===360],
     ['Every position and size is a multiple of 4', els.length>0 && els.every(function(e){ return !(e.x%4||e.y%4||e.w%4||e.h%4); })],
     ['Nothing overlaps, and only components the brief asks for', els.length===10 && els.every(function(a,i){ return !/^m(Filled|Tonal|Outlined)$/.test(a.type) && els.every(function(b,j){
-      return i>=j || a.x+a.w<=b.x || b.x+b.w<=a.x || a.y+a.h<=b.y || b.y+b.h<=a.y; }); })]
+      return i>=j || (/^m(Remember|Forgot)$/.test(a.type) && /^m(Remember|Forgot)$/.test(b.type) && Math.abs(a.y-b.y)>=36) || a.x+a.w<=b.x || b.x+b.w<=a.x || a.y+a.h<=b.y || b.y+b.h<=a.y; }); })]
   ];
+}
+function nowText(i){
+  var T = [['mStatus'],['mBar'],['mJoin'],['mLogo'],['mEmail'],['mPass'],['mRemember','mForgot'],['mButton'],['mSignup']][i];
+  if (!T) return '';
+  return T.map(function(t){
+    var a = S.screens[0].els.filter(function(e){ return e.type===t; }), n = TYPES[t].label;
+    if (!a.length) return n+' is not on the screen';
+    if (a.length>1) return 'there are '+a.length+' × '+n+', so delete the spare';
+    var e = a[0], r = 'X '+e.x+', Y '+e.y+', width '+e.w+', height '+e.h;
+    if (t==='mLogo') r += '. Space left '+e.x+', right '+(360-e.x-e.w)+' (must match)';
+    if (t==='mJoin') r += '. Right edge is at '+(e.x+e.w)+' (needs 344)';
+    return T.length>1 ? n+': '+r : r;
+  }).join('; ');
 }
 function taskHTML(){
   var c = checks(), n = c.filter(function(x){ return x[1]; }).length;
   return '<p class="kind">Task: build a login screen</p><p class="hintt">Drag components from the sticker sheet onto the 360 × 760 screen. Follow Material 3: 16px side margins and a 4pt grid. Select a component to set its X, Y, width and height.</p>'+
-    '<ul class="tl">'+c.map(function(x){ return '<li class="'+(U.checked?(x[1]?'ok':'no'):'')+'">'+x[0]+'</li>'; }).join('')+'</ul>'+
+    '<ul class="tl">'+c.map(function(x,i){ return '<li class="'+(U.checked?(x[1]?'ok':'no'):'')+'">'+x[0]+(U.checked&&!x[1]&&nowText(i)?'<small style="display:block;color:#c0392b">Now: '+nowText(i)+'</small>':'')+'</li>'; }).join('')+'</ul>'+
     '<p style="font-size:13px"><b>Test your interaction in Preview.</b> Press ▶ Preview, then use the mouse and the Tab, Space and Enter keys. Try the password eye and the checkbox.</p>'+
     '<div class="row"><button class="btn primary" data-act="check">Check my screen</button>'+(U.checked?'<b>'+n+' of '+c.length+'</b>':'')+'</div>'+
     '';
@@ -1175,6 +1190,14 @@ function pick(v, list){ var best = null, d = 99; list.forEach(function(t){ var k
 function overX(o, x, w){ return o.x < x+w && o.x+o.w > x; }
 function gapSnapY(sc, own, x, y, h){
   if (!U.snap) return null;
+  var pair = [];
+  sc.els.forEach(function(o){
+    if (o===own || !overX(o, x, own.w)) return;
+    if (own.type==='mRemember' && o.type==='mPass') pair.push([o.y+o.h+8,14]);
+    if (own.type==='mRemember' && o.type==='mForgot') pair.push([o.y-h,14]);
+    if (own.type==='mForgot' && o.type==='mRemember') pair.push([o.y+o.h,14]);
+  });
+  var hit = pick(y, pair); if (hit!==null) return hit;
   var c = [];
   sc.els.forEach(function(o){
     if (o===own || !overX(o, x, own.w) || isCard(own)) return;
