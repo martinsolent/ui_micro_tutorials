@@ -8,7 +8,7 @@ Short, practical tasks that introduce user interface design through basic layout
 | --- | --- | --- | --- |
 | [1. Card component](https://martinsolent.github.io/ui_micro_tutorials/card_comp/card-task.html) ([notes](card_comp/README.md)) | An event card | Spacing, padding, alternative text, card behaviour | 12 checks and 3 questions |
 | [2. Login screen](https://martinsolent.github.io/ui_micro_tutorials/login_comp/login-task.html) ([notes](login_comp/README.md)) | A sign-in screen | Margins, alignment, order of a form | 11 checks |
-| [3. Linking screens](https://martinsolent.github.io/ui_micro_tutorials/linking_screen/link_screen.html) ([notes](linking_screen/README.md)) | Three linked screens | Duplicating, linking, previewing | 11 checks |
+| [3. Linking screens](https://martinsolent.github.io/ui_micro_tutorials/linking_screen/link_screen.html) ([notes](linking_screen/README.md), [finished example](https://martinsolent.github.io/ui_micro_tutorials/linking_screen/link_example.html)) | Three linked screens | Duplicating, linking, previewing | 11 checks |
 | [4. Material Design mock-up](https://martinsolent.github.io/ui_micro_tutorials/material_mock_up/mockup-board.html) ([notes](material_mock_up/README.md)) | Your own screens | A larger set of components | 6 layout checks |
 
 Do them in this order. The first three give you a set brief. The fourth is open practice. More tutorials will be added over time.
