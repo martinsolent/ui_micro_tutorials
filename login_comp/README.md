@@ -4,6 +4,8 @@
 
 Build a sign-in screen, 360 × 760, using ten components. The component list includes a few you don't need, so read the names carefully.
 
+![The finished login task: a sign-in screen with logo, email and password fields and a Log in button, with the component panel on the left and the ticked checklist on the right](screenshot.png)
+
 ## What you practise
 
 - Side margins and alignment

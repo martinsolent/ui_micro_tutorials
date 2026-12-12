@@ -4,6 +4,8 @@
 
 Build an event card for a harbour walk, with a picture, text and two buttons, on a 360 × 760 screen. You can choose an elevated, filled or outlined card. **Aim for this** in the task panel shows the finished design.
 
+![The finished card task: an event card with a picture, headline, text and two buttons, with the component panel on the left and the ticked checklist on the right](screenshot.png)
+
 ## What you practise
 
 - Spacing and padding inside a component

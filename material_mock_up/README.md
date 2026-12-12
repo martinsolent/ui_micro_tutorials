@@ -4,6 +4,8 @@
 
 Design your own screens, 360 × 800, with Material 3 components. There is no set answer. You can add, duplicate, rename and delete screens, and link them as you did in [task 3](../linking_screen/README.md).
 
+![The example mock-up: linked Home and Details screens built from Material 3 components, with the component panel on the left and the layout checks on the right](screenshot.png)
+
 ## What you practise
 
 - Using what you learned in the first three tasks
