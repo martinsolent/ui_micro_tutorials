@@ -2,6 +2,8 @@
 
 [Open the task](https://martinsolent.github.io/ui_micro_tutorials/login_comp/login-task.html)
 
+[![Watch the narrated walkthrough](walkthrough-poster.jpg)](https://martinsolent.github.io/ui_micro_tutorials/login_comp/walkthrough.mp4)
+
 Build a sign-in screen, 360 × 760, using ten components. The component list includes a few you don't need, so read the names carefully.
 
 ![The finished login task: a sign-in screen with logo, email and password fields and a Log in button, with the component panel on the left and the ticked checklist on the right](screenshot.png)

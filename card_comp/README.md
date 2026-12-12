@@ -2,6 +2,8 @@
 
 [Open the task](https://martinsolent.github.io/ui_micro_tutorials/card_comp/card-task.html)
 
+[![Watch the narrated walkthrough](walkthrough-poster.jpg)](https://martinsolent.github.io/ui_micro_tutorials/card_comp/walkthrough.mp4)
+
 Build an event card for a harbour walk, with a picture, text and two buttons, on a 360 × 760 screen. You can choose an elevated, filled or outlined card. **Aim for this** in the task panel shows the finished design.
 
 ![The finished card task: an event card with a picture, headline, text and two buttons, with the component panel on the left and the ticked checklist on the right](screenshot.png)

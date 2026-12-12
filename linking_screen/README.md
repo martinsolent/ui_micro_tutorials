@@ -2,6 +2,8 @@
 
 [Open the task](https://martinsolent.github.io/ui_micro_tutorials/linking_screen/link_screen.html)
 
+[![Watch the narrated walkthrough](walkthrough-poster.jpg)](https://martinsolent.github.io/ui_micro_tutorials/linking_screen/walkthrough.mp4)
+
 [Click through a finished example](https://martinsolent.github.io/ui_micro_tutorials/linking_screen/link_example.html): tap the buttons, or use Tab and Enter, to see how the three screens should connect.
 
 Make three screens, Home, Information and Contact, each 360 × 640, and link them with buttons. Use a desktop or laptop.
